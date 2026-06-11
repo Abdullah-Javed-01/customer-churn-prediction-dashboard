@@ -1,0 +1,23 @@
+CUSTOMER CHURN BUSINESS INSIGHTS
+
+Potential Monthly Revenue Loss: $139130.85
+
+Top Important Features:
+                       Feature  Importance
+                  TotalCharges    0.118091
+                        tenure    0.116149
+                 CustomerValue    0.108413
+                MonthlyCharges    0.107814
+               RevenuePerMonth    0.104987
+   InternetService_Fiber optic    0.036798
+                  SupportCount    0.030947
+              LongTermCustomer    0.025180
+PaymentMethod_Electronic check    0.023849
+             Contract_Two year    0.023578
+
+Key Findings:
+1. Month-to-month customers have higher churn.
+2. Low tenure customers are more likely to leave.
+3. Customers without TechSupport show higher churn.
+4. Electronic check users show higher churn.
+5. High monthly charges contribute to churn.
