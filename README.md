@@ -189,33 +189,49 @@ Customer_Churn_Project/
 
 ---
 
-## How to Run
+## How to Run (Visual Studio Code)
 
-### Install Dependencies
+### Step 1: Open Project in VS Code
+
+Open the project folder in Visual Studio Code.
+
+### Step 2: Install Dependencies
+
+Open the VS Code Terminal and run:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run Data Analysis and Model Training
+### Step 3: Run Data Analysis
 
 ```bash
 python churn_analysis.py
 ```
 
-### Run Streamlit Dashboard
+This will:
+
+- Clean the dataset
+- Generate visualizations
+- Train machine learning models
+- Create predictions
+- Generate reports
+
+### Step 4: Run Streamlit Dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-### Run Weekly Prediction Pipeline
+This will launch the interactive dashboard in your browser.
+
+### Step 5: Run Weekly Prediction Pipeline
 
 ```bash
 python weekly_pipeline.py
 ```
 
-### Run Email Report Generation
+### Step 6: Run Email Report Generation
 
 ```bash
 python send_report.py
