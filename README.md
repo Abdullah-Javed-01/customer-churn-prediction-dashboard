@@ -68,11 +68,12 @@ Customers are segmented into:
 
 ### Risk Categorization
 
-Customers are classified into:
+Risk categories are generated from Logistic Regression churn probabilities using
+the following thresholds:
 
-- Low Risk
-- Medium Risk
-- High Risk
+- Low Risk: probability below 0.30
+- Medium Risk: probability from 0.30 to below 0.70
+- High Risk: probability of 0.70 or above
 
 ---
 
@@ -106,13 +107,16 @@ The Logistic Regression model achieved the highest overall performance across al
 
 ---
 
-## Business Impact
+## Business Insights
 
-### Estimated Monthly Revenue at Risk
+### Monthly Charges Associated with Churned Customers
 
-**$139,130.85**
+**139,130.85**
 
-### Key Churn Drivers
+This value is the sum of monthly charges for customers whose recorded churn
+status is `Yes`. It is not a prediction of future revenue loss.
+
+### Top Random Forest Predictive Features
 
 - Total Charges
 - Tenure
@@ -125,44 +129,60 @@ The Logistic Regression model achieved the highest overall performance across al
 - Electronic Check Payment Method
 - Contract Type
 
-### High-Risk Customer Characteristics
+These features describe predictive importance within the trained Random Forest
+model and should not be interpreted as proof of causation.
 
+### Churn-Associated Customer Characteristics
+
+- Month-to-month contracts
 - Low tenure
-- Electronic Check users
-- Fiber Optic subscribers
-- Low customer value
-- Lower support engagement
-- Short-term customers
+- Electronic-check payments
+- Fiber-optic internet service
+- Lack of technical support
+- Higher monthly charges
 
 ---
 
-## Bonus Features Implemented
+## Additional Features
 
 ### Streamlit Dashboard
 
-Interactive dashboard for:
+An interactive multi-page dashboard for:
 
 - Dataset exploration
 - Visualization analysis
 - SHAP explainability
+- Model-performance review
 - Business insights
-- Weekly reports
+- Weekly risk-summary reports
 
 ### SHAP Explainability
 
-Provides model transparency by explaining:
+Random Forest SHAP analysis is used to visualize:
 
-- Feature influence on predictions
 - Global feature importance
-- Churn decision drivers
+- Feature-value effects on model output
+- Positive and negative influences on churn predictions
 
-### Automated Weekly Prediction Pipeline
+### Weekly Risk-Summary Report Generator
 
-Generates automated weekly churn monitoring reports.
+`weekly_pipeline.py` reads the saved Logistic Regression predictions and generates
+a dated report containing:
 
-### Email Report Generation
+- Total customers reviewed
+- High-risk customer count
+- Medium-risk customer count
+- Low-risk customer count
 
-Automatically sends generated reports via email.
+The script summarizes previously generated predictions; it does not retrain the
+model or automatically process new weekly customer data.
+
+### SMTP Email Report Script
+
+`send_report.py` provides an SMTP-based script for sending a generated report by
+email after the sender credentials and recipient details are configured.
+
+Email delivery is manually triggered by running the script.
 
 ---
 
@@ -189,11 +209,14 @@ Customer_Churn_Project/
 
 ---
 
-## How to Run (Visual Studio Code)
+## Local Setup
 
-### Step 1: Open Project in VS Code
+### 1. Clone the repository
 
-Open the project folder in Visual Studio Code.
+```powershell
+git clone https://github.com/Abdullah-Javed-01/customer-churn-prediction-dashboard.git
+cd customer-churn-prediction-dashboard
+```
 
 ### Step 2: Install Dependencies
 
@@ -225,13 +248,13 @@ streamlit run app.py
 
 This will launch the interactive dashboard in your browser.
 
-### Step 5: Run Weekly Prediction Pipeline
+### Step 5: Run Weekly Risk-Summary Report Generator
 
 ```bash
 python weekly_pipeline.py
 ```
 
-### Step 6: Run Email Report Generation
+### Step 6: Run SMTP Email Report Script
 
 ```bash
 python send_report.py

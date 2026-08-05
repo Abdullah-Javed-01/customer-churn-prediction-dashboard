@@ -1,8 +1,10 @@
 CUSTOMER CHURN BUSINESS INSIGHTS
 
-Potential Monthly Revenue Loss: $139130.85
+Monthly Charges Associated with Churned Customers: 139,130.85
 
-Top Important Features:
+Note: This value is the sum of monthly charges for customers whose recorded churn status is Yes. It is not a prediction of future revenue loss.
+
+Top Random Forest Predictive Features:
                        Feature  Importance
                   TotalCharges    0.118091
                         tenure    0.116149
@@ -20,4 +22,4 @@ Key Findings:
 2. Low tenure customers are more likely to leave.
 3. Customers without TechSupport show higher churn.
 4. Electronic check users show higher churn.
-5. High monthly charges contribute to churn.
+5. Higher monthly charges are associated with higher churn.

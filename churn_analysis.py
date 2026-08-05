@@ -611,7 +611,7 @@ plt.close()
 
 risk_levels = []
 
-for p in rf_prob:
+for p in lr_prob:
 
     if p < 0.30:
         risk_levels.append("Low")
@@ -625,7 +625,7 @@ for p in rf_prob:
 predictions = pd.DataFrame({
 
     "Actual_Churn": y_test.values,
-    "Predicted_Probability": rf_prob,
+    "Predicted_Probability": lr_prob,
     "Risk_Category": risk_levels
 
 })
@@ -639,9 +639,9 @@ predictions.to_csv(
 # REVENUE IMPACT
 # =====================================================
 
-revenue_loss = df[
-    df["Churn"] == "Yes"
-]["MonthlyCharges"].sum()
+monthly_charges_churned = (
+    df.loc[df["Churn"] == "Yes", "MonthlyCharges"].sum()
+)
 
 # =====================================================
 # BUSINESS INSIGHTS REPORT
@@ -659,11 +659,11 @@ with open(
     )
 
     report.write(
-        f"Potential Monthly Revenue Loss: ${revenue_loss:.2f}\n\n"
+        f"Potential Monthly Revenue Loss: {monthly_charges_churned:.2f}\n\n"
     )
 
     report.write(
-        "Top Important Features:\n"
+        "Top Random Forest Predictive Features:\n"
     )
 
     report.write(
@@ -693,7 +693,7 @@ with open(
     )
 
     report.write(
-        "5. High monthly charges contribute to churn.\n"
+        "5. Higher monthly charges are associated with higher churn.\n"
     )
 
 print("\nProject Completed Successfully!")

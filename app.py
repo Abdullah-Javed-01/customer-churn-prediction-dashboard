@@ -98,9 +98,9 @@ if page == "Overview":
 
     ✅ SHAP Explainability
 
-    ✅ Weekly Prediction Pipeline
+    ✅ Weekly Risk-Summary Report Generator
 
-    ✅ Email Report Generation
+    ✅ SMTP Email Report Script
     """)
 
 # =====================================================

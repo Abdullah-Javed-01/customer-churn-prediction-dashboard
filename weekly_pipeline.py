@@ -2,7 +2,7 @@ import pandas as pd
 from datetime import datetime
 
 print("=" * 50)
-print("WEEKLY CHURN PREDICTION PIPELINE")
+print("WEEKLY CHURN RISK SUMMARY GENERATOR")
 print("=" * 50)
 
 # Load latest predictions
@@ -33,7 +33,7 @@ report = f"""
 WEEKLY CHURN MONITORING REPORT
 
 Generated On:
-{datetime.now()}
+{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 
 Total Customers Reviewed:
 {total_customers}
@@ -62,4 +62,4 @@ with open(filename, "w") as f:
 
 print(report)
 
-print("\nWeekly report generated successfully.")
+print("\nWeekly risk-summary report generated successfully.")
